@@ -115,3 +115,9 @@ Los resultados se conservan en `resultados/graficas/`, `resultados/reposo/`, `re
 - El montaje provisional puede introducir inclinaciones o vibraciones. Una inclinación por sí misma no explica toda la diferencia de magnitud con la gravedad local.
 
 Para evidencias adicionales, consultar la bitácora y el código del firmware. Actualizar este catálogo cada vez que se incorporen nuevos registros.
+
+### `datos_017.csv` y `calib_017.txt` — Experimento en ascensor (Nivel 4A)
+- **Ubicación:** `datos/crudos/datos_017.csv` y `datos/metadatos/calib_017.txt`
+- **Condiciones:** Edificio 20 (Facultad de Ingeniería en Sistemas), 26/11/2026 (~16:11), 7 niveles (`-1`, `PB`, `1`, `2`, `3`, `4`, `5`) con separación de $3{,}40\ \mathrm{m}$ (20 gradas de $17\ \mathrm{cm}$ por piso), `PB` como $z = 0{,}00\ \mathrm{m}$ y fin en `-1`; orientación vertical hacia arriba en `-Z` (`+Z` abajo), `X` hacia la puerta, `-Y` derecha y `+Y` izquierda.
+- **Métricas de registro:** 98 228 muestras, duración de $942{,}048\ \mathrm{s}$, frecuencia media de $104{,}270\ \mathrm{Hz}$ y 70 eventos del pulsador.
+- **Procesamiento y salidas:** generado/analizado con `procesamiento/analizar_ascensor.py` (usando `parametros_calibracion.json` y $g_{\mathrm{Quito}} = 9{,}7726\ \mathrm{m/s^2}$), guardando resultados en `resultados/ascensor/` (`resumen_ascensor.json`, `tramos_ascensor.csv` y gráficas `.png`).

@@ -1210,3 +1210,73 @@ Por ello, para las siguientes etapas del proyecto será necesario implementar co
 ### 14. Estado del proyecto
 
 Se completaron los experimentos de reposo y seis caras, el cálculo de parámetros de calibración y la comparación del crecimiento del error antes y después de aplicar las correcciones, lo que constituye las principales evidencias experimentales y numéricas de un avance de nivel 3 en el proyecto.
+
+## Entrada 010 — Experimento en ascensor y validación frente a referencia de pisos (Nivel 4A)
+
+**Fecha:** 26/11/2026
+**Actividad:** Adquisición dinámica en ascensor, integración numérica, compensación barométrica y corrección ZUPT.
+
+### 1. Objetivo
+
+Evaluar el comportamiento del prototipo durante recorridos verticales en un ascensor utilizando los datos crudos de `datos_017.csv`, contrastando la integración numérica de la aceleración vertical y la altura barométrica del BMP280 frente a una referencia de pisos y marcas de eventos con el pulsador.
+
+### 2. Condiciones y referencia geométrica
+
+- **Archivo y metadatos:** `datos/crudos/datos_017.csv` y `datos/metadatos/calib_017.txt`.
+- **Ubicación y hora:** Edificio 20 (Facultad de Ingeniería en Sistemas), alrededor de las 16:11.
+- **Cálculo de la altura de los pisos:** se midió con flexómetro la altura de las gradas del edificio, verificando 17 cm ($0{,}17\ \mathrm{m}$) por escalón y 20 escalones por piso; al multiplicar ambos valores se obtuvo una altura por piso de $20 \times 0{,}17\ \mathrm{m} = 3{,}40\ \mathrm{m}$ (y $7 \times 3{,}40\ \mathrm{m} = 23{,}80\ \mathrm{m}$ en total entre los 7 niveles).
+- **Niveles de referencia:** 7 niveles (`-1`, `PB`, `1`, `2`, `3`, `4`, `5`) separados $3{,}40\ \mathrm{m}$ entre sí, tomando `PB` como referencia $z = 0{,}00\ \mathrm{m}$ (`-1` en $-3{,}40\ \mathrm{m}$, `1` en $+3{,}40\ \mathrm{m}$, `2` en $+6{,}80\ \mathrm{m}$, `3` en $+10{,}20\ \mathrm{m}$, `4` en $+13{,}60\ \mathrm{m}$ y `5` en $+17{,}00\ \mathrm{m}$), finalizando el registro en el piso `-1`.
+- **Orientación del sensor:** eje vertical hacia arriba en `-Z` (`+Z` hacia abajo), eje `X` orientado hacia la puerta, `-Y` hacia la derecha y `+Y` hacia la izquierda.
+- **Constantes y calibración:** se aplicaron los parámetros de seis caras de `resultados/calibracion/parametros_calibracion.json`, conversión nominal con $g_{\mathrm{est}} = 9{,}80665\ \mathrm{m/s^2}$ y referencia local de Quito $g_Q = 9{,}7726\ \mathrm{m/s^2}$.
+
+### 3. Resultados de adquisición
+
+| Indicador | Resultado |
+| --- | ---: |
+| Muestras registradas | 98228 |
+| Duración | 942,048 s |
+| Frecuencia media | 104,270 Hz |
+| Eventos del pulsador | 70 |
+| Rango de aceleración vertical neta calibrada | $-10{,}229$ a $+10{,}015\ \mathrm{m/s^2}$ |
+| Velocidad angular máxima absoluta (`gz`) | $103{,}382\ \mathrm{^\circ/s}$ |
+| Rango de altura barométrica (BMP280) | $-2{,}875$ a $+22{,}643\ \mathrm{m}$ |
+
+Se observó una muestra saturada en `az_raw = -32768` (`t ≈ 940,51 s`) y un valor barométrico final de $+0{,}021\ \mathrm{m}$ (diferencia de $3{,}421\ \mathrm{m}$ respecto a la cota $-3{,}40\ \mathrm{m}$ del nivel `-1`, asociada a variaciones de presión ambiental y aperturas de puertas durante los ~15,7 minutos).
+
+### 4. Integración numérica, barómetro y corrección ZUPT
+
+Al integrar la aceleración vertical a lo largo del registro completo sin corrección de parada:
+
+- **Sin calibrar (Trapecio / Euler-Taylor):** altura final de $-140\,296{,}05\ \mathrm{m}$ / $-140\,299{,}60\ \mathrm{m}$.
+- **Calibrado con seis caras (Trapecio / Euler-Taylor):** altura final de $-2\,348{,}23\ \mathrm{m}$ / $-2\,351{,}75\ \mathrm{m}$.
+- **Calibrado + ZUPT en paradas asociadas a eventos del pulsador:** altura final de $-44{,}74\ \mathrm{m}$.
+
+La aplicación de ZUPT redujo drásticamente la deriva acumulada respecto a la integración calibrada sin corrección de velocidad en parada, mientras que el barómetro permitió observar las variaciones de altura entre pisos sin acumulación cuadrática de deriva inercial.
+
+### 5. Evidencias
+
+- `procesamiento/analizar_ascensor.py`
+- `resultados/ascensor/resumen_ascensor.json`
+- `resultados/ascensor/tramos_ascensor.csv`
+- `resultados/ascensor/ascensor_altura_comparacion.png`
+- `resultados/ascensor/ascensor_velocidad_aceleracion.png`
+- `resultados/ascensor/ascensor_zupt_vs_barometro.png`
+- **Esquema y fotografías del experimento:**
+
+![Esquema de medición de los pisos del Edificio 20](../documentacion/fotografias/esquema_alturas_pisos_ed20.png)
+
+![Prototipo conectado al power bank](../documentacion/fotografias/ascensor_prototipo_powerbank.jpeg)
+
+![Montaje del dispositivo dentro de la cabina del ascensor](../documentacion/fotografias/ascensor_montaje_cabina.png)
+
+![Visor del ascensor en el piso 5](../documentacion/fotografias/ascensor_visor_piso_5.png)
+
+![Visor del ascensor en el nivel -1](../documentacion/fotografias/ascensor_visor_piso_menos1.png)
+
+### 6. Estado del proyecto y próximas actividades
+
+* **Estado actual:** el experimento del ascensor (fase 4A) y las etapas anteriores de integración, adquisición, calibración y análisis del crecimiento del error quedaron completadas y documentadas en el repositorio, incluyendo la comparación numérica, la referencia de altura por pisos, el uso del barómetro y la corrección ZUPT.
+* **Próximas actividades:**
+  * Mejorar la estabilidad mecánica del montaje dentro de una carcasa cerrada y ordenada con los ejes marcados por fuera, así como optimizar la adquisición para reducir las pausas temporales y garantizar registros autónomos prolongados (de hasta 90 minutos) sin pérdida de muestras.
+  * Avanzar en el segundo bimestre hacia la estimación de orientación, la fusión sensorial y la reducción del error en movimientos más complejos.
+  * Realizar al menos tres viajes en el **Metro de Quito** en distintos días o sentidos, marcando llegadas y salidas con el pulsador, registrando las condiciones y comparando las trayectorias, velocidades y distancias estimadas frente al trazado real.

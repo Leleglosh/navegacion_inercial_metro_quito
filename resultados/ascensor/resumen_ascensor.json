@@ -1,0 +1,158 @@
+{
+  "archivo": "datos_017.csv",
+  "muestras": 98228,
+  "duracion_s": 942.048475,
+  "frecuencia_media_hz": 104.26958124421357,
+  "eventos_boton": 70,
+  "saturacion_az_raw_min_max": [
+    -32768,
+    1301
+  ],
+  "a_up_neta_min_max_m_s2": [
+    -10.229486236909107,
+    10.015445013441237
+  ],
+  "gz_max_abs_dps": 103.38167938931298,
+  "h_baro_min_max_m": [
+    -2.874788562317099,
+    22.643298637040754
+  ],
+  "h_baro_final_m": 0.02143441020989505,
+  "z_final_sin_cal_trap_m": -140296.05067312796,
+  "z_final_sin_cal_euler_m": -140299.59826209926,
+  "z_final_cal_trap_m": -2348.22986626846,
+  "z_final_cal_euler_m": -2351.7518673078175,
+  "z_final_zupt_m": -44.744871990028614,
+  "error_final_vs_subsuelo_m340_sin_cal_trap": 140292.65067312797,
+  "error_final_vs_subsuelo_m340_cal_trap": 2344.8298662684597,
+  "error_final_vs_subsuelo_m340_zupt": 41.344871990028615,
+  "error_final_vs_subsuelo_m340_baro": 3.421434410209895,
+  "n_tramos_analizados": 71,
+  "n_cruces_detectados_trap": 7,
+  "n_cruces_detectados_zupt": 42,
+  "n_cruces_detectados_baro": 296,
+  "primeros_10_cruces_zupt": [
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 0.0,
+      "direccion": "subida"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 8.963,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 12.007,
+      "direccion": "subida"
+    },
+    {
+      "piso": "1",
+      "z_ref_m": 3.4,
+      "t_cruce_s": 37.169,
+      "direccion": "subida"
+    },
+    {
+      "piso": "2",
+      "z_ref_m": 6.8,
+      "t_cruce_s": 74.04,
+      "direccion": "subida"
+    },
+    {
+      "piso": "3",
+      "z_ref_m": 10.2,
+      "t_cruce_s": 97.452,
+      "direccion": "subida"
+    },
+    {
+      "piso": "3",
+      "z_ref_m": 10.2,
+      "t_cruce_s": 115.465,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "4",
+      "z_ref_m": 13.6,
+      "t_cruce_s": 139.416,
+      "direccion": "subida"
+    },
+    {
+      "piso": "4",
+      "z_ref_m": 13.6,
+      "t_cruce_s": 168.458,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "3",
+      "z_ref_m": 10.2,
+      "t_cruce_s": 170.688,
+      "direccion": "bajada"
+    }
+  ],
+  "primeros_10_cruces_baro": [
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 0.0,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 2.007,
+      "direccion": "subida"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 4.014,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 6.037,
+      "direccion": "subida"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 8.049,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 10.105,
+      "direccion": "subida"
+    },
+    {
+      "piso": "PB",
+      "z_ref_m": 0.0,
+      "t_cruce_s": 12.106,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "1",
+      "z_ref_m": 3.4,
+      "t_cruce_s": 15.523,
+      "direccion": "subida"
+    },
+    {
+      "piso": "1",
+      "z_ref_m": 3.4,
+      "t_cruce_s": 17.532,
+      "direccion": "bajada"
+    },
+    {
+      "piso": "1",
+      "z_ref_m": 3.4,
+      "t_cruce_s": 19.585,
+      "direccion": "bajada"
+    }
+  ]
+}
