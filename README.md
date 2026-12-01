@@ -1,4 +1,3 @@
-
 # Proyecto de Navegación Inercial — Metro de Quito
 
 ## Descripción
@@ -12,7 +11,6 @@ El objetivo es construir un dispositivo capaz de registrar aceleración, velocid
 - Integrante 1: Stephanie Lozada
 - Integrante 2: Kevin Arce
 - Integrante 3: Ariel Soria
-- Integrante 4:
 
 ## Hardware
 
@@ -40,7 +38,7 @@ El objetivo es construir un dispositivo capaz de registrar aceleración, velocid
 
 ## Estado del proyecto
 
-Primer parcial: ensamblaje, adquisición de datos, caracterización y primeras validaciones.
+El ensamblaje, la adquisición de datos, caracterización, primeras validaciones, los experimentos de reposo, de seis caras, y el experimento del ascensor han sido completados y documentados en el repositorio, alcanzando de esta manera el nivel 4 de avance para el proyecto del primer parcial.
 
 ## Organización
 

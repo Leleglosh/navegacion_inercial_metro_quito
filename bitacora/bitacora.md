@@ -9,7 +9,7 @@ Adquirir los componentes necesarios para construir el prototipo.
 
 ### Esquema
 
-![1795724918240](../documentacion/fotografias/1795724918240.png)
+![1795724918240](..\documentacion\fotografias\circuito_thinkercad.png)
 
 Se elaboró un esquema del proyecto en Thinkercad para crear el plan de trabajo y planificar los componentes que se necesitarían al momento de implementar el circuito del prototipo.
 
@@ -23,7 +23,7 @@ Se elaboró un esquema del proyecto en Thinkercad para crear el plan de trabajo 
 - Cable micro-USB
 - Protoboard y jumpers
 
-![1795314884769](../documentacion/fotografias/1795314884769.png)
+![1795314884769](../documentacion/fotografias/componentes_adquiridos.png)
 
 ### Procedimiento
 
@@ -69,21 +69,21 @@ Fotografías de ambas caras del ESP32, GY-91 y lector microSD, almacenadas en `d
 
 **ESP32:**
 
-![1795314911085](../documentacion/fotografias/1795314911085.png)
+![1795314911085](../documentacion/fotografias/ESP32_1.png)
 
-![1795314921981](../documentacion/fotografias/1795314921981.png)
+![1795314921981](../documentacion/fotografias/ESP32_2.png)
 
 **GY-91:**
 
-![1795314931531](../documentacion/fotografias/1795314931531.png)
+![1795314931531](../documentacion/fotografias/GY91_1.png)
 
-![1795314940522](../documentacion/fotografias/1795314940522.png)
+![1795314940522](../documentacion/fotografias/GY91_2.png)
 
 Lector microSD:
 
-![1795314957550](../documentacion/fotografias/1795314957550.png)
+![1795314957550](../documentacion/fotografias/lectormicroSD_1.png)
 
-![1795314966990](../documentacion/fotografias/1795314966990.png)
+![1795314966990](../documentacion/fotografias/lectormicroSD_2.png)
 
 ### Estado
 
@@ -160,20 +160,20 @@ Se detectó una limitación en el código sugerido inicialmente por la IA, ya qu
 
 - Captura de identificación de sensores.
 
-![1795315488512](../documentacion/fotografias/1795315488512.png)
+![1795315488512](../documentacion/fotografias/identificacion_sensores.png)
 
 - Captura de pantalla del monitor serie.
 
-![1795314993139](../documentacion/fotografias/1795314993139.png)
+![1795314993139](../documentacion/fotografias/monitor_serial_003.png)
 
 - Código `escaner_i2c.ino`.
 - Código `lectura_gy91.ino`.
   - Ambos se encuentran en la carpeta firmware/pruebas del proyecto
 - Fotografías del montaje.
 
-![1795315013554](../documentacion/fotografias/1795315013554.png)
+![1795315013554](../documentacion/fotografias/montaje_esp32_gy91_1.png)
 
-![1795315021572](../documentacion/fotografias/1795315021572.jpg)
+![1795315021572](../documentacion/fotografias/montaje_esp32_gy91_2.jpg)
 
 ### Próximas actividades
 
@@ -241,12 +241,12 @@ El código fue verificado mediante su ejecución en el ESP32, comprobando que la
 
 - Fotografía del módulo lector microSD conectado al ESP32.
 
-![1795621656694](../documentacion/fotografias/1795621656694.png)
+![1795621656694](../documentacion/fotografias/modulomicroSD_agregado.png)
 
 - Código `test_microSD.ino` en firmware/pruebas.
 - Captura del monitor serie con el resultado de la prueba.
 
-![1795621904550](../documentacion/fotografias/1795621904550.png)
+![1795621904550](../documentacion/fotografias/testmicroSD.png)
 
 - Archivo `prueba_sd.txt` generado durante el experimento en firmware/archivos_txt_pruebas.
 
@@ -354,11 +354,11 @@ Este resultado evidencia la necesidad de comprobar experimentalmente el comporta
 - Código de análisis `verificar_registro.py` en /procesamiento.
 - Captura de los resultados del análisis en Python.
 
-![1795653781403](../documentacion/fotografias/1795653781403.png)
+![1795653781403](../documentacion/fotografias/primer_analisis_registro001.png)
 
 - Fotografías del montaje completo.
 
-![1795654306925](../documentacion/fotografias/1795654306925.png)
+![1795654306925](../documentacion/fotografias/pulsador_agregado.png)
 
 ### Pruebas adicionales de optimización de la frecuencia de muestreo
 
